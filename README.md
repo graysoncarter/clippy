@@ -3,16 +3,15 @@
 A small personal clipboard manager for macOS that lives in the menu bar.
 
 <p align="center">
-  <img src="docs/desktop.png" alt="Mock-up of a Mac desktop with Clippy open from the menu bar next to a notes window" width="100%">
-</p>
-
-<p align="center"><sub>Clippy open from the menu bar. Desktop mock-up with sample data.</sub></p>
-
-<p align="center">
   <img src="docs/demo.gif" alt="Animated demo: copy a tracking number, paste it, then hours later copy it again from Clippy and paste it into a message" width="100%">
 </p>
 
-<p align="center"><sub>Copy something once, then get it back from Clippy hours later. Animated mock-up with sample data.</sub></p>
+<p align="center">
+  <img src="docs/desktop.png" alt="Mock-up of a Mac desktop with Clippy open from the menu bar next to a notes window" width="100%">
+</p>
+
+
+<p align="center"><sub>Copy something once, then get it back from Clippy hours (or months) later. Animated mock-up with sample data.</sub></p>
 
 <p align="center">
   <img src="docs/dropdown.png" alt="Clippy dropdown with pinned snippets and recent clipboard history" width="380">
