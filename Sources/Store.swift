@@ -1,6 +1,6 @@
 import Foundation
 
-/// One clipboard entry. Pinned snippets can also carry an optional label.
+/// One clipboard entry, pinned or recent, with an optional label.
 struct ClipItem: Codable, Identifiable, Equatable {
     var id = UUID()
     var text: String
@@ -52,11 +52,13 @@ final class ClipStore: ObservableObject {
     // MARK: History
 
     /// Something new was copied. Pinned text is never duplicated into Recent;
-    /// text already in Recent moves back to the top.
+    /// text already in Recent moves back to the top, keeping its label.
     func addCopied(_ text: String) {
         if pinned.contains(where: { $0.text == text }) { return }
+        var item = recent.first { $0.text == text } ?? ClipItem(text: text, date: Date())
+        item.date = Date()
         recent.removeAll { $0.text == text }
-        recent.insert(ClipItem(text: text, date: Date()), at: 0)
+        recent.insert(item, at: 0)
         if recent.count > maxRecent { recent.removeLast(recent.count - maxRecent) }
         save()
     }
@@ -95,10 +97,19 @@ final class ClipStore: ObservableObject {
         save()
     }
 
-    func updateSnippet(_ item: ClipItem, text: String, label: String?) {
-        guard let i = pinned.firstIndex(where: { $0.id == item.id }) else { return }
-        pinned[i].text = text
-        pinned[i].label = label
+    /// Edits an item in place, whether it is pinned or in Recent.
+    func update(_ item: ClipItem, text: String, label: String?) {
+        if let i = pinned.firstIndex(where: { $0.id == item.id }) {
+            pinned[i].text = text
+            pinned[i].label = label
+        } else if let i = recent.firstIndex(where: { $0.id == item.id }) {
+            recent[i].text = text
+            recent[i].label = label
+            // If the new text matches another Recent item, keep only the edited one.
+            recent.removeAll { $0.text == text && $0.id != item.id }
+        } else {
+            return
+        }
         save()
     }
 }

@@ -59,7 +59,7 @@ struct ContentView: View {
                 SnippetEditor(target: editing, onSave: { text, label in
                     switch editing {
                     case .new: store.addSnippet(text: text, label: label)
-                    case .existing(let item): store.updateSnippet(item, text: text, label: label)
+                    case .existing(let item): store.update(item, text: text, label: label)
                     }
                     ui.editing = nil
                 }, onCancel: { ui.editing = nil })
@@ -206,7 +206,7 @@ struct ContentView: View {
             copied: ui.copiedID == item.id,
             onCopy: { copy(item) },
             onPin: { isPinned ? store.unpin(item) : store.pin(item) },
-            onEdit: isPinned ? { ui.editing = .existing(item) } : nil,
+            onEdit: { ui.editing = .existing(item) },
             onDelete: {
                 watcher.clearIfCurrent(item.text)
                 store.delete(item)
@@ -260,7 +260,7 @@ struct ClipRow: View {
     let copied: Bool
     let onCopy: () -> Void
     let onPin: () -> Void
-    let onEdit: (() -> Void)?
+    let onEdit: () -> Void
     let onDelete: () -> Void
 
     @StateObject private var hover = HoverState()
@@ -313,9 +313,7 @@ struct ClipRow: View {
                        help: "Copy",
                        tint: copied ? Theme.success : Theme.accent,
                        action: onCopy)
-            if let onEdit {
-                IconButton(symbol: "pencil", help: "Edit snippet", action: onEdit)
-            }
+            IconButton(symbol: "pencil", help: "Edit name or text", action: onEdit)
             IconButton(symbol: isPinned ? "pin.slash" : "pin",
                        help: isPinned ? "Unpin" : "Pin",
                        tint: isPinned ? Theme.pin : Theme.dim,
@@ -385,12 +383,12 @@ struct SnippetEditor: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text({ if case .new = target { return "New pinned snippet" } else { return "Edit snippet" } }())
+                Text({ if case .new = target { return "New pinned snippet" } else { return "Edit item" } }())
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundColor(Theme.text)
                 Spacer()
             }
-            Text("LABEL (OPTIONAL)").font(.system(size: 10, weight: .semibold)).foregroundColor(Theme.dim)
+            Text("NAME (OPTIONAL)").font(.system(size: 10, weight: .semibold)).foregroundColor(Theme.dim)
             TextField("e.g. Calendly link", text: $form.label)
                 .textFieldStyle(.plain)
                 .font(.system(size: 13))
