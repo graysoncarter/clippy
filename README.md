@@ -3,12 +3,18 @@
 A small personal clipboard manager for macOS that lives in the menu bar.
 
 <p align="center">
-  <img src="docs/dropdown.png" alt="Clippy dropdown with pinned snippets and recent clipboard history" width="380">
-  &nbsp;&nbsp;
-  <img src="docs/snippet-editor.png" alt="Editing a pinned snippet in Clippy" width="380">
+  <img src="docs/desktop.png" alt="Mock-up of a Mac desktop with Clippy open from the menu bar next to a notes window" width="100%">
 </p>
 
-<p align="center"><sub>The dropdown (left) and editing a pinned snippet (right). Sample data.</sub></p>
+<p align="center"><sub>Clippy open from the menu bar. Desktop mock-up with sample data.</sub></p>
+
+<p align="center">
+  <img src="docs/dropdown.png" alt="Clippy dropdown with pinned snippets and recent clipboard history" width="380">
+  &nbsp;&nbsp;
+  <img src="docs/snippet-editor.png" alt="Naming a copied item in Clippy" width="380">
+</p>
+
+<p align="center"><sub>Up close: the dropdown (left) and naming a copied item (right).</sub></p>
 
 - Keeps your last 50 copied text items, saved locally (`~/Library/Application Support/Clippy/clips.json`, readable only by you).
 - Name or edit any item with the pencil button, whether you copied it or typed it in.
